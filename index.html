@@ -27,6 +27,9 @@
                     <a class="nav-link" id="vertical-tab-4" data-bs-toggle="tab" href="#vertical-tabpanel-4" role="tab" aria-controls="vertical-tabpanel-4" aria-selected="true"><i class="fa-solid fa-key" style="color: #3f50b5;"></i> Groupware Hash</a>
                 </li>
                 <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="vertical-tab-6" data-bs-toggle="tab" href="#vertical-tabpanel-6" role="tab" aria-controls="vertical-tabpanel-6" aria-selected="true"><i class="fa-solid fa-key" style="color: #3f50b5;"></i> Kolon MNG Support</a>
+                </li>
+                <li class="nav-item" role="presentation">
                     <a class="nav-link" id="vertical-tab-5" data-bs-toggle="tab" href="#vertical-tabpanel-5" role="tab" aria-controls="vertical-tabpanel-5" aria-selected="true"><i class="fa-solid fa-terminal" style="color: #3f50b5;"></i> Fast terminal</a>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -170,6 +173,34 @@
                         </div>
                     </div>
                 </div>
+                <div class="tab-pane" id="vertical-tabpanel-6" role="tabpanel" aria-labelledby="vertical-tab-6">
+                    <div class="row">
+                        <div class="col-6">
+                            <h3>Encode id</h3>
+                            <div class="row">
+                                <div class="col-6">
+                                    <input type="text" class="form-control" name="" id="kmg_enc" style="width: 100%; font-size: 20px; border: 1px solid #000;" onchange="encodeKMG()" >
+                                </div>
+                                <div class="col-1"><h3>→</h3></div>
+                                <div class="col-2" style="display: flex; align-items: center;">
+                                    <div id="kmg_enc_r" style="font-size: 19px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h3>Decode id</h3>
+                            <div class="row">
+                                <div class="col-6">
+                                    <input type="text" class="form-control" name="" id="kmg_dec" style="width: 100%; font-size: 20px; border: 1px solid #000;" onchange="decodeKMG()" >
+                                </div>
+                                <div class="col-1"><h3>→</h3></div>
+                                <div class="col-2" style="display: flex; align-items: center;">
+                                    <div id="kmg_dec_r" style="font-size: 19px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="tab-pane" id="vertical-tabpanel-5" role="tabpanel" aria-labelledby="vertical-tab-5">
                   <div class="row">
                       <div class="col-12">
@@ -300,7 +331,7 @@
         </div>
     </div>
     
-    <script src="script.js"></script>
+    <script  type="module" src="script.js"></script>
     <script>
     $(document).ready(function(){
         $("#timestamp a").click(function(e){
