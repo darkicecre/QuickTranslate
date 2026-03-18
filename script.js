@@ -1,5 +1,6 @@
-  
-  import Hashids from "https://esm.sh/hashids";
+import Hashids from "https://esm.sh/hashids";
+import sha256 from "https://esm.sh/crypto-js/sha256";
+import Hex from "https://esm.sh/crypto-js/enc-hex";
 const kmg_salt =
   "GH%)uOp_pZNAWbkoB88)-Fs43pgnL_193gC;AH:lozQgLk=TiNPmZcw9Vt}LgLNu";
 const kmg_hashids = new Hashids(kmg_salt, 8);
@@ -85,7 +86,7 @@ function sql_log_change_domain() {
   }
   sql_log_change();
 }
-window.sql_log_change_domain=sql_log_change_domain
+window.sql_log_change_domain = sql_log_change_domain;
 function backup_change_domain() {
   var a = document.getElementById("backup_domain").value;
   var b = document.getElementById("backup_account");
@@ -97,7 +98,7 @@ function backup_change_domain() {
   }
   backup_change();
 }
-window.backup_change_domain=backup_change_domain
+window.backup_change_domain = backup_change_domain;
 function backup_change() {
   var a = document.getElementById("backup_domain").value;
   var c = document.getElementById("backup_account").value;
@@ -114,7 +115,7 @@ function backup_change() {
         t +
         "_22/kgmcpokg_mobilitycom/DATA/" +
         f +
-        ".sql /home/vsweb/a57.txt"
+        ".sql /home/vsweb/a57.txt",
     );
     s.push("get a57.txt");
   } else if (a == "kolon") {
@@ -126,7 +127,7 @@ function backup_change() {
         t +
         "_22/kgmcpokg_mobilitycom/DATA/" +
         f +
-        ".sql /home/vsweb/a57.txt"
+        ".sql /home/vsweb/a57.txt",
     );
     s.push("get a57.txt");
   }
@@ -146,7 +147,7 @@ function backup_change() {
   }
   r.innerHTML = rr;
 }
-window.backup_change=backup_change
+window.backup_change = backup_change;
 function sql_log_change() {
   var a = document.getElementById("sql_log_domain").value;
   var c = document.getElementById("sql_log_account").value;
@@ -165,7 +166,7 @@ function sql_log_change() {
         f +
         " -to " +
         t +
-        " > a56.txt"
+        " > a56.txt",
     );
     s.push("mv a56.txt /home/vsweb");
     s.push("get a56.txt");
@@ -173,14 +174,14 @@ function sql_log_change() {
     s.push("ssh " + c + "@admin.702pickplus.co.kr");
     s.push("sftp " + c + "@admin.702pickplus.co.kr");
     s.push(
-      "sudo su - && cd /home/HanbiroMailcore/GWDATA/admin.702pickplus.co.kr/queue/ && rsync -av --progress sync.que zsync.log.23"
+      "sudo su - && cd /home/HanbiroMailcore/GWDATA/admin.702pickplus.co.kr/queue/ && rsync -av --progress sync.que zsync.log.23",
     );
     s.push(
       "/usr/local/bin/php /home/HanbiroMailcore/sync/queutil.php zsync.log.23 -from " +
         f +
         " -to " +
         t +
-        " > a56.txt"
+        " > a56.txt",
     );
     s.push("mv a56.txt /home/" + c);
     s.push("get a56.txt");
@@ -201,18 +202,26 @@ function sql_log_change() {
   }
   r.innerHTML = rr;
 }
-window.sql_log_change=sql_log_change
+window.sql_log_change = sql_log_change;
 function sql_log_res_btn(i) {
   var a = document.getElementById("sql_log_res_text_" + i).innerText;
   console.log(a);
   navigator.clipboard.writeText(a);
 }
-window.sql_log_res_btn=sql_log_res_btn
+function copyclipboardid(id) {
+  console.log(id);
+
+  var a = document.getElementById(id).innerText;
+  console.log(a);
+  navigator.clipboard.writeText(a);
+}
+window.sql_log_res_btn = sql_log_res_btn;
+window.copyclipboardid = copyclipboardid;
 function backup_res_btn(i) {
   var a = document.getElementById("backup_res_text_" + i).innerText;
   navigator.clipboard.writeText(a);
 }
-window.backup_res_btn=backup_res_btn
+window.backup_res_btn = backup_res_btn;
 function compareText() {
   var a = document.getElementById("compare_text_1").value;
   var b = document.getElementById("compare_text_2").value;
@@ -249,13 +258,71 @@ function compareText() {
   r_a.innerHTML = resA;
   r_b.innerHTML = resB;
 }
-window.compareText=compareText
+const NaN1 = `
+              <div class="col-12">
+                <h3>(SQL)Tìm xe có ở hompage, tuy nhiên không có ở mng</h3>
+                <div class="row">
+                  <div style="display: flex; margin-bottom: 5px">
+                    <button
+                      style="margin-right: 10px"
+                      onclick="copyclipboardid('khp111')"
+                    >
+                      <i class="fa-solid fa-copy" style="color: #3f50b5"></i>
+                    </button>
+                    <div id="khp111">
+                      select s.product_id, c.is_del,c.car_vis,c.product_status
+                      from homepage.stock s left join v_s.crm_product c on
+                      s.product_id = c.id where s.state <> '03' and s.is_del=0
+                      and s.car_vis='Y' and !(c.is_del = 0 and c.car_vis='Y' and
+                      c.product_status not in (500,700));
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+const NaN2 = `
+              <div class="col-12">
+                <h3>(SQL)Tìm xe có ở mng, tuy nhiên không có ở homepage</h3>
+                <div class="row">
+                  <div style="display: flex; margin-bottom: 5px">
+                    <button
+                      style="margin-right: 10px"
+                      onclick="copyclipboardid('khp112')"
+                    >
+                      <i class="fa-solid fa-copy" style="color: #3f50b5"></i>
+                    </button>
+                    <div id="khp112">
+                      select c.id, s.state,s.is_del,s.car_vis
+                      from homepage.stock s
+                      left join v_s.crm_product c on s.product_id = c.id
+                      where !(s.state <> '03' and s.is_del=0 and s.car_vis='Y') and (c.is_del = 0 and c.car_vis='Y' and c.product_status not in (500,700));
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+const NaN3 = `
+              <div class="col-12">
+                <h3>(JS)So sánh 2 mảng thiếu/dư/trùng phần tử nào đó</h3>
+                <div class="row">
+                  <div style="display: flex; margin-bottom: 5px">
+                    <button
+                      style="margin-right: 10px"
+                      onclick="copyclipboardid('khp113')"
+                    >
+                      <i class="fa-solid fa-copy" style="color: #3f50b5"></i>
+                    </button>
+                    <div id="khp113">
+                      var a = [178999, 178719, 178629]; var b = [174377, 175089, 175089];  console.log(a.length, b.length);  var bb = []; for (let i = 0; i < a.length; i++) {   if (!b.includes(a[i])) {     bb.push(a[i]);   } } if (bb.length) {   console.log("Mảng b thiếu: ", bb.join("  ")); } console.log("---"); var aa = []; for (let i = 0; i < b.length; i++) {   if (!a.includes(b[i])) {     aa.push(b[i]);   } } if (aa.length) {   console.log("Mảng a thiếu: ", aa.join("  ")); }  var as = []; for (let i = 0; i < a.length - 1; i++) {   for (let j = i + 1; j < a.length; j++) {     if (a[i] == a[j]) {       as.push(a[i]);     }   } } console.log("---"); var bs = []; for (let i = 0; i < b.length - 1; i++) {   for (let j = i + 1; j < b.length; j++) {     if (b[i] == b[j]) {       bs.push(b[i]);     }   } } if (as.length) {   console.log("Mảng a trùng: ", as.join("  ")); } if (bs.length) {   console.log("Mảng b trùng: ", bs.join("  ")); } 
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+window.compareText = compareText;
 function encodeSimple() {
   var a = document.getElementById("encode_simple").value;
   var b = document.getElementById("a1_result");
   b.innerText = a.encodeUnicode();
 }
-window.encodeSimple=encodeSimple
+window.encodeSimple = encodeSimple;
 async function decryptSimple() {
   // var a = document.getElementById("decrypt_simple").value;
   // const response = await fetch(
@@ -266,14 +333,14 @@ async function decryptSimple() {
   // b.innerHTML = JSON.stringify(myJson).replaceAll(',"', ',<br/>"');
   // console.log(myJson);
 }
-window.decryptSimple=decryptSimple
+window.decryptSimple = decryptSimple;
 function adecryptSimple() {
   var a = document.getElementById("decrypt_simple").value;
   var b = "http://211.234.116.228:7013/api/dev/bidding?key=" + a;
 
   navigator.clipboard.writeText(b);
 }
-window.adecryptSimple=adecryptSimple
+window.adecryptSimple = adecryptSimple;
 function encodeMulti() {
   var a = document.getElementById("encode_multi").value;
   var b = a.split(",");
@@ -287,13 +354,13 @@ function encodeMulti() {
   var c = document.getElementById("a2_result");
   c.innerHTML = r;
 }
-window.encodeMulti=encodeMulti
+window.encodeMulti = encodeMulti;
 function decodeSimple() {
   var a = document.getElementById("decode_simple").value;
   var b = document.getElementById("b1_result");
   b.innerText = a.decodeUnicode();
 }
-window.decodeSimple=decodeSimple
+window.decodeSimple = decodeSimple;
 function decodeMulti() {
   var a = document.getElementById("decode_multi").value;
   var b = a.split(",");
@@ -307,7 +374,7 @@ function decodeMulti() {
   var c = document.getElementById("b2_result");
   c.innerHTML = r;
 }
-window.decodeMulti=decodeMulti
+window.decodeMulti = decodeMulti;
 function timestampConvertSimple() {
   var a = document.getElementById("timestamp_convert").value;
   var b = document.getElementById("timestamp_result");
@@ -359,7 +426,41 @@ function decodeKMG() {
   var c = document.getElementById("kmg_dec_r");
   c.innerHTML = r;
 }
+
+function inputPass() {
+  var p = document.getElementById("pass").value;
+  console.log(p);
+  const hash = sha256(p).toString(Hex);
+  console.log(hash);
+  if (
+    hash == "07e30a8ed5460fee4041170872daa5fccc8fa4f0cbc2cc31e43bdd20361e1ff9"
+  ) {
+    var a1 = document.getElementById("NaN1");
+    a1.style.visibility = "visible";
+    a1.innerHTML = NaN1;
+    var a2 = document.getElementById("NaN2");
+    a2.style.visibility = "visible";
+    a2.innerHTML = NaN2;
+    var a3 = document.getElementById("NaN3");
+    a3.style.visibility = "visible";
+    a3.innerHTML = NaN3;
+  } else {
+    var a1 = document.getElementById("NaN1");
+    a1.style.visibility = "hidden";
+    var a2 = document.getElementById("NaN2");
+    a2.style.visibility = "hidden";
+    a1.innerHTML = "";
+    a2.innerHTML = "";
+    var a3 = document.getElementById("NaN3");
+    a3.style.visibility = "hidden";
+    a3.innerHTML = "";
+  }
+}
+setInterval(() => {
+  inputPass;
+}, 4000);
 window.decodeKMG = decodeKMG;
+window.inputPass = inputPass;
 
 function decodeGroupwareString() {
   var a = document.getElementById("groupware_string").value;
