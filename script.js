@@ -72,6 +72,174 @@ a.value = "crm_purchase_product";
 var a = document.getElementById("backup_date");
 a.value = date.toISOString().split("T")[0].replaceAll("-", "");
 
+var calc0713 = document.getElementById("calc-0713");
+calc0713.value = `18000	Hieu	Hieu,Rin
+100000	Hieu	Hieu, Rin
+90000	Vuong	Vee , Vuong
+18000	Vee	Vuong, Vee
+210000	Rin	Rin, Hieu, Vee, Min, Hung,Vuong
+140000	Rin	Rin, Vee, Hieu, Vuong
+150000	Rin	Rin, Vee, Hieu, Vuong
+147000	Rin	Rin, Vee, Hieu, Vuong
+102000	Rin	Rin, Vee, Hieu, Vuong
+80000	Hieu	Hieu, Min, Hung, Vee
+40000	Hieu	Rin, Hieu, Vee, Min, Hung,Vuong
+40000	Hieu	Rin, Vee, Min, Vuong,Vuong
+60000	Hieu	Hieu, Hung, Vee`;
+calcMoney();
+
+function modifyInputData() {
+  var a = document.getElementById("calc-0713");
+  var b =
+    `[['` + a.value.replaceAll("	", `','`).replaceAll("\n", `'],['`) + `']]`;
+  const data = JSON.parse(b.replace(/'/g, '"'));
+  const result = data.map(([amount, payer, members]) => [
+    Number(amount),
+    payer,
+    members
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean),
+  ]);
+  return result;
+}
+// format [A,money,B] means A need pay to B
+function generateTransaction(arr) {
+  let trans = [];
+  for (let i = 0; i < arr.length; i++) {
+    console.log(arr[i], "arrI");
+
+    const members = arr[i][2];
+    const moneyNeedPay = arr[i][0] / members.length;
+    for (let j = 0; j < members.length; j++) {
+      if (members[j] != arr[i][1]) {
+        trans.push([members[j], moneyNeedPay, arr[i][1]]);
+      }
+    }
+    console.log(JSON.stringify(trans), "trans", i);
+  }
+
+  return trans;
+}
+function clearMoreTransaction(data) {
+  const result = Array.from(
+    data
+      .reduce((map, [from, amount, to]) => {
+        const key = `${from}|${to}`;
+
+        if (!map.has(key)) {
+          map.set(key, [from, amount, to]);
+        } else {
+          map.get(key)[1] += amount;
+        }
+
+        return map;
+      }, new Map())
+      .values(),
+  );
+  return result;
+}
+function mergeDebt(data) {
+  const map = new Map();
+
+  for (const [from, amount, to] of data) {
+    const key = `${from}|${to}`;
+
+    if (!map.has(key)) {
+      map.set(key, [from, amount, to]);
+    } else {
+      map.get(key)[1] += amount;
+    }
+  }
+
+  const result = [];
+  const visited = new Set();
+
+  for (const [from, amount, to] of map.values()) {
+    const key = `${from}|${to}`;
+    const reverseKey = `${to}|${from}`;
+
+    if (visited.has(key)) continue;
+
+    const reverse = map.get(reverseKey);
+
+    if (!reverse) {
+      result.push([from, amount, to]);
+    } else {
+      const reverseAmount = reverse[1];
+
+      if (amount > reverseAmount) {
+        result.push([from, amount - reverseAmount, to]);
+      } else if (reverseAmount > amount) {
+        result.push([to, reverseAmount - amount, from]);
+      }
+    }
+
+    visited.add(key);
+    visited.add(reverseKey);
+  }
+
+  return result;
+}
+function simplifyTransactions(transactions) {
+  const balance = new Map();
+
+  for (const [from, amount, to] of transactions) {
+    balance.set(from, (balance.get(from) || 0) - amount);
+    balance.set(to, (balance.get(to) || 0) + amount);
+  }
+
+  const debtors = [];
+  const creditors = [];
+
+  const EPS = 1e-6;
+
+  for (const [name, value] of balance) {
+    if (value > EPS) {
+      creditors.push({ name, amount: value });
+    } else if (value < -EPS) {
+      debtors.push({ name, amount: -value });
+    }
+  }
+
+  const result = [];
+
+  let i = 0;
+  let j = 0;
+
+  while (i < debtors.length && j < creditors.length) {
+    const debtor = debtors[i];
+    const creditor = creditors[j];
+
+    const pay = Math.min(debtor.amount, creditor.amount);
+
+    result.push([debtor.name, Math.round(pay), creditor.name]);
+
+    debtor.amount -= pay;
+    creditor.amount -= pay;
+
+    if (debtor.amount < EPS) i++;
+    if (creditor.amount < EPS) j++;
+  }
+
+  return result;
+}
+function calcMoney() {
+  const arr = modifyInputData();
+  const f = generateTransaction(arr);
+  const g = clearMoreTransaction(f);
+  const t2 = mergeDebt(g);
+  const t = simplifyTransactions(t2);
+  var s = "";
+  for (let i = 0; i < t.length; i++) {
+    s = s + t[i][0] + " chuyển tới " + t[i][2] + ": " + t[i][1] + "\n";
+  }
+  var a = document.getElementById("calc-0713-2");
+  a.value = s;
+  console.log(s);
+}
+window.calcMoney = calcMoney;
+
 sql_log_change_domain();
 backup_change_domain();
 
