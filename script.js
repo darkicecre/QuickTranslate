@@ -595,35 +595,13 @@ function decodeKMG() {
   c.innerHTML = r;
 }
 
-function inputPass() {
-  var p = document.getElementById("pass").value;
-  console.log(p);
-  const hash = sha256(p).toString(Hex);
-  console.log(hash);
-  if (
-    hash == "07e30a8ed5460fee4041170872daa5fccc8fa4f0cbc2cc31e43bdd20361e1ff9"
-  ) {
-    var a1 = document.getElementById("NaN1");
-    a1.style.visibility = "visible";
-    a1.innerHTML = NaN1;
-    var a2 = document.getElementById("NaN2");
-    a2.style.visibility = "visible";
-    a2.innerHTML = NaN2;
-    var a3 = document.getElementById("NaN3");
-    a3.style.visibility = "visible";
-    a3.innerHTML = NaN3;
-  } else {
-    var a1 = document.getElementById("NaN1");
-    a1.style.visibility = "hidden";
-    var a2 = document.getElementById("NaN2");
-    a2.style.visibility = "hidden";
-    a1.innerHTML = "";
-    a2.innerHTML = "";
-    var a3 = document.getElementById("NaN3");
-    a3.style.visibility = "hidden";
-    a3.innerHTML = "";
-  }
-}
+var a1 = document.getElementById("NaN1");
+a1.innerHTML = NaN1;
+var a2 = document.getElementById("NaN2");
+a2.innerHTML = NaN2;
+var a3 = document.getElementById("NaN3");
+a3.innerHTML = NaN3;
+
 setInterval(() => {
   inputPass;
 }, 4000);

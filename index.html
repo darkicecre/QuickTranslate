@@ -511,7 +511,7 @@
             </div>
             <br />
             <br />
-            <div class="row">
+            <!-- <div class="row">
               <div class="col-4">
                 <h3>Bên dưới là tính năng trả phí, nhập password để mở:</h3>
               </div>
@@ -525,13 +525,38 @@
                   onchange="inputPass()"
                 />
               </div>
+            </div> -->
+            <br />
+            <div class="row" id="NaN1"></div>
+            <br />
+            <div class="row" id="NaN2"></div>
+            <br />
+            <div class="row" id="NaN3"></div>
+            <div class="row" id ="NaN4">
+              <div class="col-12">
+                <h3>(SQL)Query count trong homepage</h3>
+                <div class="row">
+                  <div style="display: flex; margin-bottom: 5px">
+                    <button
+                      style="margin-right: 10px"
+                      onclick="copyclipboardid('khp1114')"
+                    >
+                      <i class="fa-solid fa-copy" style="color: #3f50b5"></i>
+                    </button>
+                    <div id="khp1114">
+                      SELECT product_id FROM homepage.stock s WHERE s.car_vis='Y' AND s.is_del=0 AND
+                      (s.lis_typ LIKE '%01%' OR s.lis_typ LIKE '%04%'  OR s.lis_typ LIKE '%03%') AND s.state <> '03'; 
+                      <br/>
+                      <br/>
+                      SELECT product_id FROM homepage.stock s WHERE s.car_vis='Y' AND s.is_del=0 AND
+                      (s.lis_typ LIKE '%02%') AND s.state <> '03'
+                      AND ((s.state = "03" and s.time_success + INTERVAL 7 DAY >= NOW()) OR s.time_success IS NULL)
+                      AND (s.LIS_TYP NOT LIKE '%02%' OR s.LIS_TYP NOT LIKE '%04%'); 
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <br />
-            <div class="row" id="NaN1" style="visibility: hidden"></div>
-            <br />
-            <div class="row" id="NaN2" style="visibility: hidden"></div>
-            <br />
-            <div class="row" id="NaN3" style="visibility: hidden"></div>
             <br />
           </div>
           <div
