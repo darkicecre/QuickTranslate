@@ -142,6 +142,19 @@
           <li class="nav-item" role="presentation">
             <a
               class="nav-link"
+              id="vertical-tab-sudoku"
+              data-bs-toggle="tab"
+              href="#vertical-tabpanel-sudoku"
+              role="tab"
+              aria-controls="vertical-tabpanel-sudoku"
+              aria-selected="false"
+              ><i class="fa-solid fa-table-cells" style="color: #3f50b5"></i>
+              Sudoku</a
+            >
+          </li>
+          <li class="nav-item" role="presentation">
+            <a
+              class="nav-link"
               id="vertical-tab-3"
               data-bs-toggle="tab"
               href="#vertical-tabpanel-3"
@@ -850,11 +863,67 @@
           >
             <a href="./ww.html"> Wuthering Waves Trade</a>
           </div>
+          <div
+            class="tab-pane"
+            id="vertical-tabpanel-sudoku"
+            role="tabpanel"
+            aria-labelledby="vertical-tab-sudoku"
+          >
+            <h3 style="margin-top: 10px">Sudoku Solver</h3>
+            <p class="text-muted">
+              Paste the board below. Digits 1-9 are givens, "." or "0" are
+              empty cells; borders (+ - |) and spaces are ignored.
+            </p>
+            <div class="row">
+              <div class="col-4">
+                <h5>Input</h5>
+                <textarea
+                  class="form-control"
+                  rows="14"
+                  spellcheck="false"
+                  style="font-family: monospace; font-size: 15px; border: 1px solid #000; resize: vertical"
+                  id="sudoku-input"
+                  placeholder="+-------+-------+-------+
+| . 8 . | 6 . . | . . . |
+| 4 . . | . . . | 9 . . |
+..."
+                ></textarea>
+                <button
+                  style="margin-top: 10px; padding: 10px 20px; border-radius: 5px"
+                  onclick="runSudoku()"
+                >
+                  <i class="fa-solid fa-play"></i> Run
+                </button>
+                <div id="sudoku-status" style="margin-top: 10px"></div>
+              </div>
+              <div class="col-3">
+                <h5>2D array</h5>
+                <textarea
+                  class="form-control"
+                  rows="14"
+                  readonly
+                  style="font-family: monospace; font-size: 15px; border: 1px solid #000; resize: vertical"
+                  id="sudoku-array"
+                ></textarea>
+              </div>
+              <div class="col-5">
+                <h5>Solution</h5>
+                <textarea
+                  class="form-control"
+                  rows="26"
+                  readonly
+                  style="font-family: monospace; font-size: 15px; border: 1px solid #000; resize: vertical"
+                  id="sudoku-result"
+                ></textarea>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
     <script type="module" src="script.js"></script>
+    <script src="sudoku.js"></script>
     <script>
       $(document).ready(function () {
         $("#timestamp a").click(function (e) {

@@ -602,11 +602,11 @@ a2.innerHTML = NaN2;
 var a3 = document.getElementById("NaN3");
 a3.innerHTML = NaN3;
 
-setInterval(() => {
-  inputPass;
-}, 4000);
+// setInterval(() => {
+//   inputPass;
+// }, 4000);
 window.decodeKMG = decodeKMG;
-window.inputPass = inputPass;
+// window.inputPass = inputPass;
 
 function decodeGroupwareString() {
   var a = document.getElementById("groupware_string").value;
